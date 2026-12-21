@@ -150,6 +150,8 @@ Run the suite from the repo root:
 pytest tests/
 ```
 
+For an isolated fix, pass a test file or node ID to `bash scripts/ci-local.sh` while iterating. For shared or uncertain changes and before pushing, run `bash scripts/ci-local.sh` without arguments in your Python 3.11 environment with both requirements files installed. Newer PR updates cancel obsolete test runs. Tags and manual image builds keep their own full tests.
+
 CI runs the same command before it builds the Docker image, so a red suite blocks the release. Keep tests hermetic: no network access and no OpenAI key, and place them under `tests/`.
 
 For changes that alter generated output, also do one end-to-end run against a small repo with a few HTTP endpoints, and confirm the resulting `swagger.json` has the paths and schemas you expect.

@@ -11,6 +11,11 @@ env:
   DOCKER_HUB_USERNAME: qodexai
   IMAGE_NAME: apimesh
 
+# Only a newer run for the same PR supersedes an in-flight check.
+concurrency:
+  group: apimesh-ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -32,7 +37,7 @@ jobs:
         run: pip install -r requirements.txt -r requirements-dev.txt
 
       - name: Run tests
-        run: pytest tests/
+        run: bash scripts/ci-local.sh
 
   build-and-push:
     runs-on: ubuntu-latest
