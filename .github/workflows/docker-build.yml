@@ -11,9 +11,9 @@ env:
   DOCKER_HUB_USERNAME: qodexai
   IMAGE_NAME: apimesh
 
-# Only a newer run for the same PR supersedes an in-flight check.
+# Supersede automatic PR runs. Keep explicit reruns isolated so retrying an old commit cannot cancel the current check.
 concurrency:
-  group: apimesh-ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  group: apimesh-ci-${{ github.event_name }}-${{ github.run_attempt == 1 && github.event.pull_request.number || format('run-{0}', github.run_id) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
